@@ -3,6 +3,9 @@
   "target": "gc",
   "id": "GDQE7L",
   "options": {
-    "gx_profile": "dgx.json"
+    "gx_profile": "dgx.json",
+    "known_stops": [
+      "800F4D50:00000000"
+    ]
   }
 }

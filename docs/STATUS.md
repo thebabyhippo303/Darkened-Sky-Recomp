@@ -75,3 +75,14 @@
 - 01:36 second commit: the descriptor and `lift/lift-profile.json` (id
   `GDQE7L`, `gx_profile` `dgx.json`, no known stops). Not lifted, built or
   run.
+- 01:38 first lift (5070, Kit 07 `c88fc71`, `-O2`, 12 jobs) stopped at once:
+  "unknown PowerPC opcode at 800F4D50 (00000000)". The word is the first of
+  an 8-byte stub (a zero word, then `blr`) that the code calls only once, by
+  `bl` from the function at `800EF860`: it runs the registered exit handlers
+  (the list at word 328 of the thread-local block, then the handler word at
+  60), then `bl 800F4D50`. That is the C runtime's `exit` calling a
+  `_exit` the linker left as a zero word, as in Finding Nemo, BIONICLE Heroes
+  and Battalion Wars. On a GameCube that word raises an illegal-instruction
+  exception. Named as a known stop in the profile
+  (`"known_stops": ["800F4D50:00000000"]`, through
+  `lift/kit07-known-stops.patch` on a private copy of the kit).
