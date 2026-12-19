@@ -1,0 +1,30 @@
+# Provenance
+
+Everything in this repository is GPL-3.0-only unless a file says otherwise.
+
+## Started from
+
+- **Finding Nemo GameCube port** (same owner, GPL-3.0-only,
+  https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) at
+  `6c22548`: the host (`host/`), scripts, launcher, tests and build files and
+  the known-stops patch for a private copy of Kit 07, renamed (`dsk-gc`,
+  `DSK_*` switches, `scripts/dskdisc.py`) and adapted to this game (disc ID,
+  `main.dol` digest). It carries the save states and the draw-done ordering
+  written in the BIONICLE Heroes and Battalion Wars ports. Its own provenance
+  carries over with the files: it started from the BIONICLE Heroes port
+  (https://github.com/thebabyhippo303/Bionicle-heros-recomp) at `719c4c0`,
+  which started from the Power Rangers: Dino Thunder port at `69f0acf`, which
+  started from the Yu-Gi-Oh! The Falsebound Kingdom port
+  (https://github.com/thebabyhippo303/Yu-Gi-Oh-The-Falsebound-Kingdom-Timed-Bring-Up
+  at `c73687c`), which started from the Harvest Moon: A Wonderful Life port,
+  which started from the Super Mario Sunshine port, which started from the
+  Beyblade VForce port (Hashi components under MIT in `third_party/hashi`,
+  the DejaVu font for the IPL ROM font).
+- **What was not carried over from the Finding Nemo tree:** its lift profile,
+  its Direct GX descriptor, its idle-loop address and its screenshots, which
+  belong to that game.
+- Function names: none from the disc (it carries no symbols). Names come from
+  code-signature matching against the named functions of the Super Mario
+  Sunshine, Yu-Gi-Oh! The Falsebound Kingdom and Harvest Moon: A Wonderful
+  Life ports; they stay outside this repository.
+- Not used: any decompilation of this game, any emulator code.
