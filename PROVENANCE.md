@@ -6,8 +6,8 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
 
 - **Finding Nemo GameCube port** (same owner, GPL-3.0-only,
   https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) at
-  `6c22548`: the host (`host/`), scripts, launcher, tests and build files and
-  the known-stops patch for a private copy of Kit 07, renamed (`dsk-gc`,
+  `6c22548`: the host (`host/`), scripts, launcher, tests and build files,
+  renamed (`dsk-gc`,
   `DSK_*` switches, `scripts/dskdisc.py`) and adapted to this game (disc ID,
   `main.dol` digest). It carries the save states and the draw-done ordering
   written in the BIONICLE Heroes and Battalion Wars ports. Its own provenance
@@ -28,3 +28,7 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
   Sunshine, Yu-Gi-Oh! The Falsebound Kingdom and Harvest Moon: A Wonderful
   Life ports; they stay outside this repository.
 - Not used: any decompilation of this game, any emulator code.
+- **Lifter:** the public Nimbus Lifter at commit `3d012e1`, which has the
+  `known_stops` profile option and the Direct GX tool's named-difference
+  options inside it; the per-port patch to a private copy of Kit 07
+  (`c88fc71`) that the earlier ports carry is not used here.
