@@ -86,3 +86,14 @@
   exception. Named as a known stop in the profile
   (`"known_stops": ["800F4D50:00000000"]`, through
   `lift/kit07-known-stops.patch` on a private copy of the kit).
+- 01:38-01:45 second lift (Kit 07 `c88fc71` with the known-stops patch, `-O2`,
+  12 jobs, address space capped at 22 GB, 367.6 s of which 232.3 s emit):
+  compiled, no further stop. 4,215 guest functions, 17,093 `bl` sites direct,
+  300 Direct GX sites in 133 files (133 scopes, 116 gather-pipe batches, 50
+  continuations, exactly one GXBegin lift), 109 static-record sites in 44
+  files, 18 functions with `mtmsr` (21 sites); 136 compilation units; one
+  core `GDQE7L.so`, SHA-256
+  `416902760aa44bcd573dc8f415dec16b7a0a3942c8d1c28544f2d6feea10b0c9`. Not
+  booted: the core has not been run, so the audio DSP microcode (no AX
+  library in this executable), the movies (THP) and the first stop are
+  open.

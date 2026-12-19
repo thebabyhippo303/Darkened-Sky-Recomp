@@ -23,9 +23,9 @@ step; `docs/STATUS.md` has the exact state.
 No pictures yet: the game has not been booted. They come with the first
 boot, captured from the Linux port.
 
-**Verified so far** - the disc intake, the executable's identity and the
-Direct GX descriptor (below). Not yet done: the lift, a boot, any picture,
-play, saves.
+**Verified so far** - the disc intake, the executable's identity, the
+Direct GX descriptor and a compiled lift (below). Not yet done: a boot, any
+picture, play, saves.
 
 ## No game code or assets are in this repository
 
@@ -62,8 +62,9 @@ scripts/run.sh
 
 The scripts and the host are the Finding Nemo port's, renamed for this game
 (see `PROVENANCE.md`); none of them has been run for Darkened Skye yet. The
-lift profile (no known stops recorded yet) and the Direct GX descriptor are
-in `lift/`; no lift has been run, so setup has not finished one.
+lift profile (one known stop, the C runtime's `_exit` stub) and the Direct GX
+descriptor are in `lift/`. The first lift compiled (below); setup and the
+scripts have not been run end to end for Darkened Skye.
 
 ## Controls
 
@@ -142,8 +143,15 @@ compared) writes CP `0x50` from `__GXData+20` and CP `0x60` from
 vertex-size bookkeeping inline) and every other `__GXData` field the host or
 the renderer reads.
 
-Not yet done: the lift, a boot,
-any picture, play, saves.
+**First lift compiled** (second attempt; the first stopped at once on a known
+stop): 4,215 guest functions and one native core in 367.6 seconds (232.3 of
+them emitting source), on a desktop with 25 GB of memory, 12 jobs. The stop:
+`800F4D50` is a zero word followed by `blr`, called once, by `bl` from the C
+runtime's `exit` after its exit handlers (as in Finding Nemo, BIONICLE Heroes
+and Battalion Wars); it is named in the lift profile as a known stop. 300
+Direct GX sites, one `GXBegin` lift. The core is not booted yet.
+
+Not yet done: a boot, any picture, play, saves.
 
 ## Timed development
 
@@ -172,6 +180,10 @@ then.
   own code.
 - **T+20 min** - The Direct GX descriptor and the lift profile committed
   (no known stops recorded yet).
+- **T+22 min** - First lift: stopped at once on the C runtime's `_exit` stub
+  (`800F4D50`, a zero word); named as a known stop.
+- **T+23-29 min** - Second lift (`make_core.sh`, Kit 07, `-O2`): 4,215
+  functions, one core, 367.6 s.
 
 ## License and provenance
 
