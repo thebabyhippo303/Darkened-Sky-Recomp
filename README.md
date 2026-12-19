@@ -20,12 +20,22 @@ step; `docs/STATUS.md` has the exact state.
 
 ## Gameplay
 
-No pictures yet: the game has not been booted. They come with the first
-boot, captured from the Linux port.
+| | |
+|---|---|
+| ![The intro movie (THP), decoded by the game on the CPU](docs/screenshots/intro-movie.png) | ![The main menu: New Game, Save/Load, Options, Credits](docs/screenshots/main-menu.png) |
+| ![In the game: Skye with her staff in the forest, the health and magic orbs](docs/screenshots/forest.png) | ![The first scene: Skye and a gargoyle on the forest path](docs/screenshots/gargoyle.png) |
+
+Captured from the Linux port's first boot in the EoP window at 1× (640 ×
+480), performance overlay on, played live with the keyboard on the Eye of
+Providence 0.1.5 release.
 
 **Verified so far** - the disc intake, the executable's identity, the
-Direct GX descriptor and a compiled lift (below). Not yet done: a boot, any
-picture, play, saves.
+Direct GX descriptor and a compiled lift, then a first boot with no stop:
+the intro movie (THP), the main menu at 60 FPS, New Game, its movie, and in
+the game: Skye in control on the forest path at 60 FPS with the HUD, and the
+first scene with the gargoyle. Not yet done: a fight, saves, sound (the game
+has not loaded a DSP program yet, so nothing is played), a game started with
+the launcher's PLAY button, a controller, Windows and Android.
 
 ## No game code or assets are in this repository
 
@@ -151,7 +161,15 @@ runtime's `exit` after its exit handlers (as in Finding Nemo, BIONICLE Heroes
 and Battalion Wars); it is named in the lift profile as a known stop. 300
 Direct GX sites, one `GXBegin` lift. The core is not booted yet.
 
-Not yet done: a boot, any picture, play, saves.
+**First boot, no stop** (laptop, Eye of Providence 0.1.5): the intro movie
+(THP, decoded by the game on the CPU, slow for now: 37-57% speed while a
+movie plays on this laptop), the main menu at 60 FPS (Max 476%), New Game,
+its movie, then in the game at 60 FPS: Skye walking the forest path under
+control, the first scene with a gargoyle, control back after it. The game
+loaded its menu music file but has not uploaded a DSP program, so the
+audio path has not run yet.
+
+Not yet done: a fight, saves, sound.
 
 ## Timed development
 
@@ -184,6 +202,10 @@ then.
   (`800F4D50`, a zero word); named as a known stop.
 - **T+23-29 min** - Second lift (`make_core.sh`, Kit 07, `-O2`): 4,215
   functions, one core, 367.6 s.
+- **T+2 h 01 min** - First boot on the laptop, no stop: the intro movie (THP).
+- **T+2 h 03 min** - The main menu at 60 FPS; New Game and its movie.
+- **T+2 h 04 min** - In the game: Skye in control on the forest path, the
+  first scene with a gargoyle, 60 FPS.
 
 ## License and provenance
 

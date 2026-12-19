@@ -98,3 +98,6 @@
   library in this executable), the movies (THP) and the first stop are
   open.
 - 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. (Correction: an earlier version of this line said this game's boot was checked on 0.1.5; it was not, the game had not been booted yet.)
+- 03:17 first boot (laptop, the published EoP 0.1.5, core 41690276..., disc copied from the desktop and checked by SHA-256): no stop. The intro movie (THP) at 37% speed with the CPU thread at 99% (the laptop was throttling). The menu music file loaded; no DSP program uploaded so far.
+- 03:19 the main menu at 60 FPS (Max 476%); New Game; its movie (57% speed).
+- 03:20 in the game: Skye on the forest path with the HUD (health and magic orbs, menu icons), 60 FPS, walking under control; the first scene with a gargoyle; control back on the path. A pressed while walking did nothing visible yet.
