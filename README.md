@@ -23,9 +23,9 @@ step; `docs/STATUS.md` has the exact state.
 No pictures yet: the game has not been booted. They come with the first
 boot, captured from the Linux port.
 
-**Verified so far** - the disc intake and the executable's identity (below).
-Not yet done: the Direct GX descriptor, the lift, a boot, any picture, play,
-saves. **Blocked at the Direct GX descriptor** (see Status).
+**Verified so far** - the disc intake, the executable's identity and the
+Direct GX descriptor (below). Not yet done: the lift, a boot, any picture,
+play, saves.
 
 ## No game code or assets are in this repository
 
@@ -62,8 +62,8 @@ scripts/run.sh
 
 The scripts and the host are the Finding Nemo port's, renamed for this game
 (see `PROVENANCE.md`); none of them has been run for Darkened Skye yet. The
-lift profile and the Direct GX descriptor are not in the tree (the
-descriptor could not be made yet), so setup does not finish a lift today.
+lift profile (no known stops recorded yet) and the Direct GX descriptor are
+in `lift/`; no lift has been run, so setup has not finished one.
 
 ## Controls
 
@@ -117,18 +117,32 @@ still unnamed, 1 left unnamed for conflicting evidence. Among them `OSInit`
 `800F63BC`, `SelectThread` `800FDC0C`, `GXInit` `801253A4`, `GXBegin`
 `801299E4` (0xDC bytes), `GXSetGPMetric` `8012FA44`.
 
-**Direct GX descriptor: not made.** `dgx_game.py` stops: this game's `GXBegin`
-differs from the `GXBegin` of every reference it was tried against, so the
-tool refused rather than guess: Super Mario Sunshine and Yu-Gi-Oh! (Jun 2002),
-at +30, +94..+AC; Harvest Moon (Jul 2003) and Dino Thunder (Nov 2003), at
-+10..+2C. Read by eye (not a proof): the function has the same shape as Super
-Mario Sunshine's (the same dirty-flag test ladder on `__GXData` via `r13`
-at offset `0x4F4`, then `stb` the opcode and `sth r31,-32768(r3)` the count)
-but one test fewer, and its header store is at `80129AA0`. The descriptor
-needs a reference of the same SDK build, or a change to the tool: a decision
-the Owner takes, not this repository.
+**Direct GX descriptor made, against a reference that differs by one named
+block.** Tried as it was, `dgx_game.py` refused: this game's `GXBegin` differs
+from the `GXBegin` of every reference (Super Mario Sunshine and Yu-Gi-Oh!, Jun
+2002; Harvest Moon, Jul 2003; Dino Thunder, Nov 2003). The tool gained opt-in
+options for exactly this case (`--ref-drop`, `--layout-check`, `--layout-read`;
+the default behaviour is unchanged, checked on 58 earlier runs, below). Used
+here: the Super Mario Sunshine `GXBegin` (`8035DF88`) has five words at `+0x90`
+that this one lacks, the last dirty-flag test (`lwz r3,SDA(r13)`,
+`lwz r0,0x4F4(r3)`, `rlwinm r0,r0,0,27,28`, `beq +8`, `bl`: the words
+`806D8D08 800304F4 540006F9 41820008 4BFFE6D9`, small-data offset and call target
+masked); with those removed and the branches over the gap re-based, the rest
+equals this game's `GXBegin` word for word, and any other difference still
+refuses (tried: no drop, a wrong word, a wrong function). Result
+(`lift/dgx.json`): `GXBegin` `801299E4`, its header store `80129AA0`
+(`sth r31,-32768(r3)`, the vertex count in r31), `__GXData` at `r13-30976`, GX
+library `80125304..801302DC`. The layout of `__GXData`'s vertex tables was
+proven on this SDK build: `__GXSetVAT` (`8012870C`) and `__GXXfVtxSpecs`
+(`80127420`) equal Super Mario Sunshine's word for word (VAT A/B/C read at
+`__GXData+28`, `+60`, `+92`), and the vertex-descriptor setter at `80127C5C`
+(unnamed; its body differs from Super Mario Sunshine's, so it was read, not
+compared) writes CP `0x50` from `__GXData+20` and CP `0x60` from
+`__GXData+24`. Not covered by this check: the rest of that setter (it keeps
+vertex-size bookkeeping inline) and every other `__GXData` field the host or
+the renderer reads.
 
-Not yet done: the Direct GX descriptor, the lift profile, the lift, a boot,
+Not yet done: the lift, a boot,
 any picture, play, saves.
 
 ## Timed development
@@ -152,6 +166,12 @@ then.
 - **T+7 min** - This repository's first commit: the host, scripts, launcher
   and tests from the Finding Nemo port, renamed for this game (`dsk-gc`,
   `DSK_*`, `scripts/dskdisc.py`, disc ID and `main.dol` digest).
+- **T+14-19 min** - The Direct GX tool extended in place with opt-in options
+  for a reference that differs by named words; the earlier runs reproduced
+  unchanged (58 runs); `__GXData`'s vertex-table layout read from this game's
+  own code.
+- **T+20 min** - The Direct GX descriptor and the lift profile committed
+  (no known stops recorded yet).
 
 ## License and provenance
 

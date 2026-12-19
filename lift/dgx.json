@@ -1,0 +1,32 @@
+{
+ "symbols": "symbols.named.txt",
+ "gxbegin_ref_delta": [
+  {
+   "reference_offset": "90",
+   "reference_words": [
+    "806D8D08",
+    "800304F4",
+    "540006F9",
+    "41820008",
+    "4BFFE6D9"
+   ]
+  }
+ ],
+ "GXBegin": "801299E4",
+ "GXBegin_sth": "80129AA0",
+ "GXBegin_count_reg": 31,
+ "gxdata": [
+  13,
+  -30976
+ ],
+ "natives": "skipped (the Sagas matrix-load natives; not used by the Nimbus Lifter)",
+ "layout_checked": [
+  "__GXSetVAT",
+  "__GXXfVtxSpecs",
+  "__GXSetVCD@80127C5C: CP 0x50 <- __GXData+20, CP 0x60 <- __GXData+24"
+ ],
+ "gx_lib": [
+  "80125304",
+  "801302DC"
+ ]
+}

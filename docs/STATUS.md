@@ -40,7 +40,38 @@
   `80129AA0`), with one dirty-flag test fewer. That is a reading, not a proof,
   and it says nothing yet about the layout of `__GXData`'s vertex tables on a
   2001 SDK.
-- 01:2x first commit: the Finding Nemo host, scripts, launcher and tests,
+- 01:23 first commit `4ec1ef3`: the Finding Nemo host, scripts, launcher and tests,
   renamed for this game; README, STATUS and PROVENANCE true at that moment.
   The lift profile and the Direct GX descriptor are not in it. Nothing was
   lifted, built or run.
+- 01:29 decision: improve the Direct GX tool in place with an explicit,
+  opt-in mode for a reference that differs, name the difference exactly,
+  refuse anything else, and prove `__GXData`'s vertex-table offsets on this
+  SDK build first.
+- 01:3x `dgx_game.py` gained `--ref-drop OFF:WORDS` (words the reference has
+  and the game lacks, each checked masked against the reference, the
+  reference's conditional branches re-based over the gap, the rest compared as
+  before), `--layout-check NAME[=ADDR][:WORDS]` (a named reference function
+  compared with the game's, calls to the same named callee) and
+  `--layout-read NAME=ADDR:REG=OFF,..` (CP register REG written from
+  `__GXData+OFF`, read from the game's straight-line code). Committed in the
+  tool collection as `48848647`. Unchanged without the options: 28 runs
+  against references (Cars, Finding Nemo, Bionicle Heroes, Battalion Wars,
+  Dino Thunder, Yu-Gi-Oh!, Super Mario Sunshine, Harvest Moon against the other
+  named games, with `--ref-gxbegin`) and 30 runs in the default mode, the
+  output and exit status byte-identical to the previous version; the Cars,
+  Finding Nemo, Battalion Wars and Yu-Gi-Oh! descriptors in their repositories
+  are reproduced by the new tool. The default Super Mario Sunshine-based
+  mode could not be rerun against the original reference files (not on these
+  machines); the code on that path is unchanged.
+- 01:34 `lift/dgx.json`: `GXBegin` `801299E4` equals Super Mario Sunshine's
+  `GXBegin` (`8035DF88`) except the five words at its `+0x90` (above); header
+  store `80129AA0`, count in r31, `__GXData` at `r13-30976`, GX library
+  `80125304..801302DC`; `layout_checked`: `__GXSetVAT`, `__GXXfVtxSpecs` (word
+  for word against Super Mario Sunshine's), and the vertex-descriptor setter
+  at `80127C5C` (CP `0x50` from `__GXData+20`, CP `0x60` from `+24`, read from
+  its code). Negative runs refuse: no drop, a wrong dropped word, a wrong
+  offset, a wrong setter. Yu-Gi-Oh!'s `GXBegin` gives the same result.
+- 01:36 second commit: the descriptor and `lift/lift-profile.json` (id
+  `GDQE7L`, `gx_profile` `dgx.json`, no known stops). Not lifted, built or
+  run.
