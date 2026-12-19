@@ -33,7 +33,9 @@ Providence 0.1.5 release.
 Direct GX descriptor and a compiled lift, then a first boot with no stop:
 the intro movie (THP), the main menu at 60 FPS, New Game, its movie, and in
 the game: Skye in control on the forest path at 60 FPS with the HUD, and the
-first scene with the gargoyle. Not yet done: a fight, saves, sound (the game
+first scene with the gargoyle; the staff attack (L) landing with its spark
+effects; the field's hooded creatures, which knocked Skye down once (she
+came back at the level's start). Not yet done: a fight won, saves, sound (the game
 has not loaded a DSP program yet, so nothing is played), a game started with
 the launcher's PLAY button, a controller, Windows and Android.
 
@@ -169,7 +171,12 @@ control, the first scene with a gargoyle, control back after it. The game
 loaded its menu music file but has not uploaded a DSP program, so the
 audio path has not run yet.
 
-Not yet done: a fight, saves, sound.
+**Controls, from the game's own Options > Controls screen** (checked in
+play: moving, turning, the attack): the stick moves and strafes, the
+C-stick turns and leans up / down, L attacks with the staff, R jumps; Start
+opens the game's menu (L / R switch its pages).
+
+Not yet done: a fight won, saves, sound.
 
 ## Timed development
 
