@@ -1,0 +1,43 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Darkened Skye",
+  "wikidata": "Q5223588",
+  "system": "GameCube",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "GDQE7L"
+  },
+  "project": "Darkened Skye Recomp",
+  "status": "in-progress",
+  "targets": [
+    "Linux"
+  ],
+  "toolchain": [
+    "Nimbus Lifter",
+    "Eye of Providence"
+  ],
+  "approach": "Ahead-of-time PowerPC-to-C static recompilation with clean GPL-3.0 GameCube host and Eye of Providence Direct GX Vulkan renderer",
+  "maintainers": [
+    {
+      "name": "thebabyhippo303",
+      "link": "https://github.com/thebabyhippo303"
+    },
+    {
+      "name": "Animorph Allocations",
+      "link": "https://nimbusrecomp.org/"
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://nimbusrecomp.org/"
+    }
+  ],
+  "tags": [
+    "vulkan",
+    "direct-gx",
+    "bring-up"
+  ],
+  "notes": "Timed Linux bring-up verified through intro THP movie, main menu at 60 FPS, New Game, forest path control with HUD, gargoyle scene, and staff attacks. Audio DSP, saves, Windows, and Android are not yet complete. Bring your own USA disc."
+}
