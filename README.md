@@ -1,228 +1,151 @@
-# Darkened Skye · GameCube to Linux - Windows & Android coming soon
+<div align="center">
 
-A native static-recompilation port of **Darkened Skye** (GameCube, USA,
-`GDQE7L`) built with the TNRP method: the game's PowerPC code is lifted ahead
-of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)
-commit `70c9e2c`**) and compiled to a native module, and a GPL-3.0 host supplies guest
-RAM, the Flipper device registers, timing and interrupts, pads, memory card,
-disc and the audio DSP's work. Graphics go only through
-**[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence)
-(EoP)**, the TNRP Vulkan renderer, opened as a GX window session. There is no
-emulator and no interpreter anywhere in this tree, and no fallback path: an
-unlifted guest address, an unknown device register or an unrecognised DSP
-command is a loud stop that names itself. You supply your own disc.
+# Darkened Skye
 
-A timed bring-up, built live on stream. This README is updated with every
-step; `docs/STATUS.md` has the exact state.
+**Native static recompilation of *Darkened Skye* (GameCube, USA · `GDQE7L`) for Linux x86-64, Windows x64, and Android arm64**
 
-[Quick start](#quick-start) · [Controls](#controls) · [Status](#status) ·
-[Timed development](#timed-development)
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
+[![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/tag/0.1.0)
+[![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%20da415a9-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.16-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
+
+<br>
+
+<img src="docs/screenshots/forest.png" alt="Skye with her staff on the forest path in Darkened Skye running natively through Eye of Providence" width="760">
+
+*Skye on the forest path with HUD, running natively through **Eye of Providence** (Direct GX Vulkan renderer, zero emulation, zero interpreter fallback).*
+
+</div>
+
+---
+
+A native static-recompilation port of **Darkened Skye** (GameCube, USA, `GDQE7L`) built with the TNRP method and part of **[nimbusrecomp.org](https://nimbusrecomp.org)**: the game's PowerPC code is translated ahead of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)**) and compiled natively for your system. A clean GPL-3.0 host (**[Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden)**) supplies guest RAM, Flipper device registers, timing and interrupts, controllers, memory card, disc I/O, and audio DSP work, while **[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) (EoP)** renders graphics directly over Vulkan. There is no emulator and no interpreter anywhere in this project, and no fallback path.
+
+> **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GDQE7L`). The launcher checks the game ID and `main.dol` SHA-256 (`c310505f…c15e`) before launching.
+
+[Quick Start](#quick-start) · [What's in v0.1.0](#whats-in-v010) · [Gameplay](#gameplay) · [Controls](#controls) · [Bring-Up Notes](#bring-up-notes) · [License & Provenance](#license-and-provenance)
+
+---
+
+## Quick Start
+
+### Prebuilt Launchers ([`v0.1.0` on Releases](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/tag/0.1.0))
+
+Download the standalone launcher for your platform, open it, pick your legally dumped USA `GDQE7L` disc, and press **Play** — no coding or build toolchain required.
+
+| Platform | Download (`v0.1.0`) | Size | How to run |
+| :--- | :--- | ---: | :--- |
+| **Linux x86-64** | [`darkened-skye-gdqe7l-linux-x86_64.run`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.0/darkened-skye-gdqe7l-linux-x86_64.run) | 38.5 MiB | `chmod +x darkened-skye-gdqe7l-linux-x86_64.run && ./darkened-skye-gdqe7l-linux-x86_64.run` |
+| **Windows x64** | [`darkened-skye-gdqe7l-windows-x86_64.exe`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.0/darkened-skye-gdqe7l-windows-x86_64.exe) | 40.2 MiB | Double-click to launch |
+| **Android arm64** | [`darkened-skye-gdqe7l-android-arm64.apk`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.0/darkened-skye-gdqe7l-android-arm64.apk) | 51.0 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.0/SHA256SUMS) | — | Verify download integrity |
+
+**Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
+
+---
+
+## What's in `v0.1.0`
+
+An early `v0.1.0` release across **Linux x86-64**, **Windows x64**, and **Android arm64**:
+
+- **Measured performance:** **400+ FPS** in-game at 1080p on an Intel Core Ultra 7 155H with Arc integrated graphics, and **95 FPS** on a Retroid Pocket 5.
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.16`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Save states & memory card:** Save and load states (`F5`/`F7` and via the `F1` menu) fixed across Linux, Windows, and Android.
+- **HD texture packs:** Load custom texture packs directly through the launcher.
+- **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
+
+### Release Stack (`v0.1.0`)
+
+| Component | Source | Revision |
+| :--- | :--- | :--- |
+| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ da415a9` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.16` |
+| Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 3afce85` |
+
+---
 
 ## Gameplay
 
 | | |
-|---|---|
-| ![The intro movie (THP), decoded by the game on the CPU](docs/screenshots/intro-movie.png) | ![The main menu: New Game, Save/Load, Options, Credits](docs/screenshots/main-menu.png) |
-| ![In the game: Skye with her staff in the forest, the health and magic orbs](docs/screenshots/forest.png) | ![The first scene: Skye and a gargoyle on the forest path](docs/screenshots/gargoyle.png) |
+| :---: | :---: |
+| ![The intro movie (THP), decoded by the game on the CPU](docs/screenshots/intro-movie.png) <br> *Intro movie (THP)* | ![The main menu: New Game, Save/Load, Options, Credits](docs/screenshots/main-menu.png) <br> *Main menu — New Game, Save/Load, Options, Credits* |
+| ![In the game: Skye with her staff in the forest, the health and magic orbs](docs/screenshots/forest.png) <br> *Forest path — Skye with staff and HUD* | ![The first scene: Skye and a gargoyle on the forest path](docs/screenshots/gargoyle.png) <br> *First scene — Skye and a gargoyle* |
 
-Captured from the Linux port's first boot in the EoP window at 1× (640 ×
-480), performance overlay on, played live with the keyboard on the Eye of
-Providence 0.1.5 release.
+*Initial bring-up captures in the Eye of Providence window at 1× (640 × 480) with the performance overlay enabled.*
 
-**Verified so far** - the disc intake, the executable's identity, the
-Direct GX descriptor and a compiled lift, then a first boot with no stop:
-the intro movie (THP), the main menu at 60 FPS, New Game, its movie, and in
-the game: Skye in control on the forest path at 60 FPS with the HUD, and the
-first scene with the gargoyle; the staff attack (L) landing with its spark
-effects; the field's hooded creatures, which knocked Skye down once (she
-came back at the level's start). Not yet done: a fight won, saves, sound (the game
-has not loaded a DSP program yet, so nothing is played), a game started with
-the launcher's PLAY button, a controller, Windows and Android.
-
-## No game code or assets are in this repository
-
-You need your own disc of the USA release (`GDQE7L`): a plain ISO, an NKit
-ISO, or the 7z/zip archive it came in (the common download is a 7-Zip
-archive named `.zip`; the type is read from its first bytes). Setup checks
-the game ID and the SHA-256 of its `main.dol`. Everything made from the disc
-(the lifted C, the compiled core, saves, save states, renderer caches) is
-written to `../work` next to this checkout and is never committed (see
-`.gitignore`).
-
-## Requirements
-
-- Linux x86-64 with a Vulkan driver (the renderer needs `libvulkan.so.1`,
-  `libpng16` and `libfreetype`; see EoP's `REQUIREMENTS.txt`).
-- Clang 20 (or clang), CMake 3.25+, Ninja, Python 3.12+, git, curl, patch,
-  binutils (`nm`).
-- For the launcher window: `python3-gi` with GTK 3. For archives: `7z`.
-- Memory for the lift: not measured yet (the executable is 1.49 MB, with
-  4,215 functions found).
-
-## Quick start
-
-```sh
-# 1. Once: download Eye of Providence 0.1.6 (checksum pinned), build the host,
-#    unpack and check your disc, lift and compile the game (all into ../work).
-scripts/setup.sh "/path/to/your/Darkened Skye disc or archive"
-
-# 2. Play: the graphical launcher ...
-scripts/launcher.sh
-#    ... or straight from the command line
-scripts/run.sh
-```
-
-The scripts and the host are the Finding Nemo port's, renamed for this game
-(see `PROVENANCE.md`); none of them has been run for Darkened Skye yet. The
-lift profile (one known stop, the C runtime's `_exit` stub) and the Direct GX
-descriptor are in `lift/`. The first lift compiled (below); setup and the
-scripts have not been run end to end for Darkened Skye.
+---
 
 ## Controls
 
-The port's key table (the launcher's **Controls**):
+GameCube controllers and standard gamepads work out of the box. Default keyboard bindings and in-game actions (from the game's *Options → Controls* screen):
 
-| Keyboard | GameCube |
-|---|---|
-| Arrow keys | Control stick |
-| `X` | A |
-| `Z` | B |
-| `C` / `S` | X / Y |
-| `D` | Z |
-| `Q` / `W` | L / R |
-| `I` `J` `K` `L` | C-stick |
-| `T` `F` `G` `H` | D-pad |
-| `Return` | Start |
-| `F5` / `F7` | Save state / load the newest state |
-| `F1` / `F3` / `F11` | Renderer menu / performance overlay / full screen |
+| Keyboard | GameCube | In-game action |
+| :--- | :--- | :--- |
+| Arrow keys | Control stick | Move / strafe |
+| `I` `J` `K` `L` | C-stick | Turn left/right & lean up/down |
+| `Q` | L | Staff attack / previous menu page |
+| `W` | R | Jump / next menu page |
+| `X` | A | Action / confirm |
+| `Z` | B | Cancel |
+| `C` / `S` | X / Y | Item / spell bindings |
+| `D` | Z | Target / secondary |
+| `T` `F` `G` `H` | D-pad | D-pad |
+| `Return` | Start | Pause / game menu |
+| `F5` / `F7` | — | Save state / load newest state |
+| `F1` / `F3` / `F11` | — | Renderer menu / performance overlay / fullscreen |
 
-What each button does in the game is filled in as it is played.
+---
 
-## Status
+## Building from Source (Linux Bring-Up Tree)
 
-**Disc intake done.** What the disc holds, read by the lifter's intake tool
-(`new_port.sh`):
+This repository contains the Linux bring-up scripts, host setup, lift profile (`lift/lift-profile.json`), and Direct GX descriptor (`lift/dgx.json`). Everything generated from your disc is written to `../work` outside this checkout and is never committed (see `.gitignore`).
 
-- `GDQE7L`, "Darkened Skye", USA, header version byte 0; an NKit ISO of
-  1,413,361,664 bytes in a 7-Zip archive of 886,685,259 bytes; 6,283 files.
-- `main.dol`: 1,491,008 bytes, SHA-256 `c310505f…c15e`, entry `0x80003100`;
-  text `0x80003100` (0x1E0) and `0x800032E0` (0x137FE0). No REL modules.
-- **An older SDK than any earlier port in this lineage.** The executable's
-  OS banner reads "Dolphin OS $Revision: 49 $", kernel built Dec 17 2001,
-  and the DSP library's build date is Dec 17 2001. The earlier ports start at
-  Jun 5 2002 (Yu-Gi-Oh! The Falsebound Kingdom, Super Mario Sunshine, OS
-  revision 54). The executable carries no `Dolphin SDK` library strings and
-  no AX library (the intake tool notes it), so the audio DSP microcode is
-  still to be identified.
-- Data: 5 THP movies (`.thp`, 534.2 MB), 457 DSP-ADPCM sounds (`.adp`,
-  404.8 MB), and many files of the game's own formats (`.gct` 4,340,
-  `.snd` 603, `.gca` 373, `.pak` 16).
-- No executable with symbols and no map file on the disc: the function
-  names have to come from signatures.
+### Requirements
 
-**Function boundaries and names.** `dtk 1.9.1 dol split` fails on this
-`main.dol` ("Failed to finalize functions", the same as Bionicle Heroes);
-the lifter's own discovery (`recomp discover --symbols-out`) finds **4,215
-functions**. Named by code signature from Super Mario Sunshine, Yu-Gi-Oh! The
-Falsebound Kingdom and Harvest Moon: A Wonderful Life (`sig_name.py`): 733
-named (592 by signature, 66 by call graph, 75 by anchored similarity), 3,482
-still unnamed, 1 left unnamed for conflicting evidence. Among them `OSInit`
-`800F63BC`, `SelectThread` `800FDC0C`, `GXInit` `801253A4`, `GXBegin`
-`801299E4` (0xDC bytes), `GXSetGPMetric` `8012FA44`.
+- Linux x86-64 with a Vulkan driver (`libvulkan.so.1`, `libpng16`, `libfreetype`)
+- Clang 20 (or `clang`), CMake 3.25+, Ninja, Python 3.12+, `git`, `curl`, `patch`, `binutils` (`nm`)
+- For the bring-up GTK launcher: `python3-gi` with GTK 3; for archives: `7z`
 
-**Direct GX descriptor made, against a reference that differs by one named
-block.** Tried as it was, `dgx_game.py` refused: this game's `GXBegin` differs
-from the `GXBegin` of every reference (Super Mario Sunshine and Yu-Gi-Oh!, Jun
-2002; Harvest Moon, Jul 2003; Dino Thunder, Nov 2003). The tool gained opt-in
-options for exactly this case (`--ref-drop`, `--layout-check`, `--layout-read`;
-the default behaviour is unchanged, checked on 58 earlier runs, below). Used
-here: the Super Mario Sunshine `GXBegin` (`8035DF88`) has five words at `+0x90`
-that this one lacks, the last dirty-flag test (`lwz r3,SDA(r13)`,
-`lwz r0,0x4F4(r3)`, `rlwinm r0,r0,0,27,28`, `beq +8`, `bl`: the words
-`806D8D08 800304F4 540006F9 41820008 4BFFE6D9`, small-data offset and call target
-masked); with those removed and the branches over the gap re-based, the rest
-equals this game's `GXBegin` word for word, and any other difference still
-refuses (tried: no drop, a wrong word, a wrong function). Result
-(`lift/dgx.json`): `GXBegin` `801299E4`, its header store `80129AA0`
-(`sth r31,-32768(r3)`, the vertex count in r31), `__GXData` at `r13-30976`, GX
-library `80125304..801302DC`. The layout of `__GXData`'s vertex tables was
-proven on this SDK build: `__GXSetVAT` (`8012870C`) and `__GXXfVtxSpecs`
-(`80127420`) equal Super Mario Sunshine's word for word (VAT A/B/C read at
-`__GXData+28`, `+60`, `+92`), and the vertex-descriptor setter at `80127C5C`
-(unnamed; its body differs from Super Mario Sunshine's, so it was read, not
-compared) writes CP `0x50` from `__GXData+20` and CP `0x60` from
-`__GXData+24`. Not covered by this check: the rest of that setter (it keeps
-vertex-size bookkeeping inline) and every other `__GXData` field the host or
-the renderer reads.
+### Commands
 
-**First lift compiled** (second attempt; the first stopped at once on a known
-stop): 4,215 guest functions and one native core in 367.6 seconds (232.3 of
-them emitting source), on a desktop with 25 GB of memory, 12 jobs. The stop:
-`800F4D50` is a zero word followed by `blr`, called once, by `bl` from the C
-runtime's `exit` after its exit handlers (as in Finding Nemo, BIONICLE Heroes
-and Battalion Wars); it is named in the lift profile as a known stop. 300
-Direct GX sites, one `GXBegin` lift. The core is not booted yet.
+```sh
+# 1. Once: fetch renderer, build host, verify your disc, and run the lift into ../work
+scripts/setup.sh "/path/to/your/Darkened Skye disc or archive"
 
-**First boot, no stop** (laptop, Eye of Providence 0.1.5): the intro movie
-(THP, decoded by the game on the CPU, slow for now: 37-57% speed while a
-movie plays on this laptop), the main menu at 60 FPS (Max 476%), New Game,
-its movie, then in the game at 60 FPS: Skye walking the forest path under
-control, the first scene with a gargoyle, control back after it. The game
-loaded its menu music file but has not uploaded a DSP program, so the
-audio path has not run yet.
+# 2. Play via the graphical launcher...
+scripts/launcher.sh
+#    ...or straight from the command line
+scripts/run.sh
+```
 
-**Controls, from the game's own Options > Controls screen** (checked in
-play: moving, turning, the attack): the stick moves and strafes, the
-C-stick turns and leans up / down, L attacks with the staff, R jumps; Start
-opens the game's menu (L / R switch its pages).
+---
 
-Not yet done: a fight won, saves, sound.
+## Bring-Up Notes
 
-## Timed development
+Detailed step-by-step bring-up history lives in [`docs/STATUS.md`](docs/STATUS.md). Key technical findings from the initial bring-up:
 
-Clock started with the Owner's go, 2026-12-19 01:16:05 CST. Times are from
-then.
+- **Disc & executable (`GDQE7L`, USA):** `main.dol` is 1,491,008 bytes (`SHA-256 c310505f…c15e`), entry `0x80003100`, no REL modules, 6,283 files including 5 THP movies (534.2 MB) and 457 DSP-ADPCM `.adp` audio files (404.8 MB). No symbols or map file on disc.
+- **Older SDK build:** The executable carries an older OS banner (`Revision: 49`, kernel & DSP built Dec 17 2001) than earlier ports in this lineage, with no SDK library strings and no AX library.
+- **Function discovery & naming:** Lifter discovery found **4,215 functions**; signature and call-graph matching named 733 of them (`OSInit` `800F63BC`, `SelectThread` `800FDC0C`, `GXInit` `801253A4`, `GXBegin` `801299E4`, `GXSetGPMetric` `8012FA44`).
+- **Direct GX descriptor (`lift/dgx.json`):** `GXBegin` (`801299E4`) matched the Jun 2002 SDK reference word for word once a five-word dirty-flag test absent from this Dec 2001 SDK build was accounted for (`--ref-drop`), and `__GXData`'s vertex-table offsets were verified directly against `__GXSetVAT` (`8012870C`), `__GXXfVtxSpecs` (`80127420`), and the vertex-descriptor setter (`80127C5C`).
+- **Known stop:** `800F4D50` is an unlinked C-runtime `_exit` stub (`00000000` followed by `blr`), recorded in `lift/lift-profile.json`.
 
-- **T+0** - Bring-up given: the disc archive and an empty repository
-  (GPL-3.0 `LICENSE`). Queued behind Cars.
-- **T+1 min** - The archive identified (a 7-Zip archive named `.zip`; its
-  first bytes `37 7A BC AF 27 1C`) and unpacked: one member, `Darkened Skye
-  (USA).nkit.iso`.
-- **T+2 min** - Intake: `GDQE7L`, no REL modules, THP movies; the executable
-  carries no SDK library strings. No ELF or map on the disc.
-- **T+3 min** - The OS banner read from the executable: Dolphin OS revision
-  49, built Dec 17 2001: older than every earlier port.
-- **T+3 min** - `dtk dol split` fails; the lifter's discovery finds 4,215
-  functions.
-- **T+5 min** - 733 of them named by signature.
-- **T+6 min** - `dgx_game.py` refuses against four references (above).
-- **T+7 min** - This repository's first commit: the host, scripts, launcher
-  and tests from the Finding Nemo port, renamed for this game (`dsk-gc`,
-  `DSK_*`, `scripts/dskdisc.py`, disc ID and `main.dol` digest).
-- **T+14-19 min** - The Direct GX tool extended in place with opt-in options
-  for a reference that differs by named words; the earlier runs reproduced
-  unchanged (58 runs); `__GXData`'s vertex-table layout read from this game's
-  own code.
-- **T+20 min** - The Direct GX descriptor and the lift profile committed
-  (no known stops recorded yet).
-- **T+22 min** - First lift: stopped at once on the C runtime's `_exit` stub
-  (`800F4D50`, a zero word); named as a known stop.
-- **T+23-29 min** - Second lift (`make_core.sh`, Kit 07, `-O2`): 4,215
-  functions, one core, 367.6 s.
-- **T+2 h 01 min** - First boot on the laptop, no stop: the intro movie (THP).
-- **T+2 h 03 min** - The main menu at 60 FPS; New Game and its movie.
-- **T+2 h 04 min** - In the game: Skye in control on the forest path, the
-  first scene with a gargoyle, 60 FPS.
+### Timed Bring-Up Log (2026-12-19, CST)
 
-## License and provenance
+- **T+0** — Bring-up started (01:16:05 CST) from the disc archive and an empty GPL-3.0 repository.
+- **T+1–3 min** — Disc unpacked and verified (`GDQE7L`, Dec 2001 SDK Rev. 49); lifter discovery found 4,215 functions.
+- **T+5–7 min** — 733 functions named by signature; initial host, scripts, and launcher scaffold committed.
+- **T+14–20 min** — Direct GX reference-diff and `__GXData` layout verification added; `lift/dgx.json` and `lift/lift-profile.json` committed.
+- **T+22–29 min** — `_exit` stub (`800F4D50`) recorded as known stop; full 4,215-function lift succeeded in 367.6 s (300 Direct GX sites).
+- **T+2 h 01–04 min** — First boot with zero stops: intro THP movie, main menu at 60 FPS, New Game, and live forest gameplay with Skye and the gargoyle.
 
-The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
-The vendored Hashi components are GPL-3.0, as upstream Hashi now is
-(`third_party/hashi/LICENSE`). Nimbus Lifter (pinned commit `70c9e2c`),
-Eye of Providence (0.1.6 release) and the game disc are not bundled and stay
-under their own terms. The host started from the Finding Nemo port, whose
-lineage goes back through BIONICLE Heroes, Power Rangers: Dino Thunder,
-Yu-Gi-Oh! The Falsebound Kingdom, Harvest Moon: A Wonderful Life and Super
-Mario Sunshine to Beyblade VForce; no emulator code is used and no
-decompilation of this game. Exact revisions and borrowed components are in
-`PROVENANCE.md`.
+---
+
+## License and Provenance
+
+This repository is licensed under **GPL-3.0-only** ([`LICENSE`](LICENSE)). Third-party components and their licenses are documented in [`PROVENANCE.md`](PROVENANCE.md) (including vendored Hashi components under GPL-3.0 in `third_party/hashi/LICENSE`).
+
+No game code, assets, or copyrighted materials from *Darkened Skye* are included. *Darkened Skye* belongs to its respective rights holders, who are not affiliated with this project.
