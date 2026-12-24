@@ -5,11 +5,11 @@
 **Native static recompilation of *Darkened Skye* (GameCube, USA · `GDQE7L`) for Linux x86-64, Windows x64, and Android arm64**
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/tag/0.1.1)
+[![Release: v0.1.2](https://img.shields.io/badge/Release-v0.1.2%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/tag/0.1.2)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
-[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%20da415a9-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%209e01e42-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
-[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.17-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.18-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
 
 <br>
@@ -31,7 +31,7 @@ This standalone release was produced with **Recomp Die Press**, TNRP's streamlin
 - **Same-day upgrades across every port:** because every Recomp Die Press title shares the same pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all Recomp Die Press ports can be re-pressed in a single day** so every game receives the update together.
 
 **Ports built with Recomp Die Press:**
-[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`)
+[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`)
 
 ---
 
@@ -39,44 +39,44 @@ A native static-recompilation port of **Darkened Skye** (GameCube, USA, `GDQE7L`
 
 > **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GDQE7L`). The launcher checks the game ID and `main.dol` SHA-256 (`c310505f…c15e`) before launching.
 
-[Quick Start](#quick-start) · [What's in v0.1.1](#whats-in-v011) · [Gameplay](#gameplay) · [Controls](#controls) · [Bring-Up Notes](#bring-up-notes) · [License & Provenance](#license-and-provenance)
+[Quick Start](#quick-start) · [What's in v0.1.2](#whats-in-v012) · [Gameplay](#gameplay) · [Controls](#controls) · [Bring-Up Notes](#bring-up-notes) · [License & Provenance](#license-and-provenance)
 
 ---
 
 ## Quick Start
 
-### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/tag/0.1.1))
+### Prebuilt Launchers ([`v0.1.2` on Releases](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/tag/0.1.2))
 
 Download the standalone launcher for your platform, open it, pick your legally dumped USA `GDQE7L` disc, and press **Play** — no coding or build toolchain required.
 
-| Platform | Download (`v0.1.1`) | Size | How to run |
+| Platform | Download (`v0.1.2`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`darkened-skye-gdqe7l-linux-x86_64.run`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.1/darkened-skye-gdqe7l-linux-x86_64.run) | 38.6 MiB | `chmod +x darkened-skye-gdqe7l-linux-x86_64.run && ./darkened-skye-gdqe7l-linux-x86_64.run` |
-| **Windows x64** | [`darkened-skye-gdqe7l-windows-x86_64.exe`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.1/darkened-skye-gdqe7l-windows-x86_64.exe) | 40.2 MiB | Double-click to launch |
-| **Android arm64** | [`darkened-skye-gdqe7l-android-arm64.apk`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.1/darkened-skye-gdqe7l-android-arm64.apk) | 51.0 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up/releases/download/0.1.1/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`darkened-skye-gdqe7l-linux-x86_64.run`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/download/0.1.2/darkened-skye-gdqe7l-linux-x86_64.run) | 38.6 MiB | `chmod +x darkened-skye-gdqe7l-linux-x86_64.run && ./darkened-skye-gdqe7l-linux-x86_64.run` |
+| **Windows x64** | [`darkened-skye-gdqe7l-windows-x86_64.exe`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/download/0.1.2/darkened-skye-gdqe7l-windows-x86_64.exe) | 40.2 MiB | Double-click to launch |
+| **Android arm64** | [`darkened-skye-gdqe7l-android-arm64.apk`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/download/0.1.2/darkened-skye-gdqe7l-android-arm64.apk) | 51.0 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Darkened-Sky-Recomp/releases/download/0.1.2/SHA256SUMS) | — | Verify download integrity |
 
 **Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
 
 ---
 
-## What's in `v0.1.1`
+## What's in `v0.1.2`
 
-Updated `v0.1.1` release across **Linux x86-64**, **Windows x64**, and **Android arm64**:
+Updated `v0.1.2` release across **Linux x86-64**, **Windows x64**, and **Android arm64**:
 
 - **Measured performance:** **400+ FPS** in-game at 1080p on an Intel Core Ultra 7 155H with Arc integrated graphics, and **95 FPS** on a Retroid Pocket 5.
-- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.17`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
-- **Controller upgrades (Eye of Providence `v0.1.17`):** Full-range smooth radial sticks, per-axis stick inversion and stick swap, 1–10 C-stick sensitivity, fixed controller rebinding, and a live dual-stick monitor in `F1 -> Controls`.
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.18`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Controller upgrades (Eye of Providence `v0.1.18`):** Full-range smooth radial sticks, per-axis stick inversion and stick swap, 1–10 C-stick sensitivity, fixed controller rebinding, and a live dual-stick monitor in `F1 -> Controls`.
 - **Save states & memory card:** Save and load states (`F5`/`F7` and via the `F1` menu) fixed across Linux, Windows, and Android.
 - **HD texture packs:** Load custom texture packs directly through the launcher.
 - **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
 
-### Release Stack (`v0.1.1`)
+### Release Stack (`v0.1.2`)
 
 | Component | Source | Revision |
 | :--- | :--- | :--- |
-| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ da415a9` |
-| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.17` |
+| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 9e01e42` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.18` |
 | Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 3afce85` |
 
 ---
