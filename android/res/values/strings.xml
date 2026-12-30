@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Darkened Skye</string>
+  <string name="shader_seed_digest" translatable="false" />
+  <string name="eop_version" translatable="false">v0.1.24</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
+  <string-array name="game_ids" translatable="false">
+    <item>GDQE7L</item>
+  </string-array>
+  <string-array name="game_titles" translatable="false">
+    <item>Darkened Skye</item>
+  </string-array>
+  <string-array name="game_dols" translatable="false">
+    <item>c310505f63cd4f145b42da5f1b2505c6cdba2e460809b7b62f3a190bbbbdc15e</item>
+  </string-array>
+  <string-array name="game_rels" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_idles" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_shader_seeds" translatable="false">
+    <item />
+  </string-array>
+  <integer-array name="game_fps" translatable="false">
+    <item>0</item>
+  </integer-array>
+</resources>

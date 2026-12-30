@@ -1,0 +1,26 @@
+{
+  "title": "Darkened Skye",
+  "slug": "darkened-skye-gdqe7l",
+  "version": "0.1.4",
+  "android_package": "org.nimbusrecomp.darkenedskye",
+  "games": [
+    {
+      "id": "GDQE7L",
+      "title": "Darkened Skye",
+      "console": "gc",
+      "main_dol_sha256": "c310505f63cd4f145b42da5f1b2505c6cdba2e460809b7b62f3a190bbbbdc15e",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}
